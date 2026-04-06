@@ -1,0 +1,32 @@
+CREATE DATABASE IF NOT EXISTS sales_database;
+USE sales_database;
+show tables;
+CREATE TABLE sales(
+id INT PRIMARY KEY AUTO_INCREMENT,
+product VARCHAR(100),
+price DECIMAL(10,2),
+quantity INT
+);
+
+INSERT INTO sales (product, price, quantity)
+VALUES
+    ('Laptop', 1000, 5),
+    ('Phone', 700, 3),
+    ('Tablet', 500, 2),
+    ('Printer', 300, 4);
+    
+select * from sales;
+
+select * from sales
+limit 2;
+
+select sum(price*quantity) from sales;
+
+INSERT INTO sales (product, price, quantity)
+VALUES ('Phone', 500, 2);
+
+select product, 
+       sum(quantity), 
+       avg(price) 
+       from sales 
+       group by product;
